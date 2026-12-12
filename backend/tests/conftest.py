@@ -106,7 +106,7 @@ async def auth_client(db_session, test_user):
         "aud": "vector-pilot-alan-vo",
     }
     
-    token = pyjwt.encode(token_data, secret_key, algorithm="HS256")
+    token = pyjwt.encode(token_data, open("/tmp/private_key.pem").read(), algorithm="RS256")
     
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test", headers={"Authorization": f"Bearer {token}"}) as ac:
         yield ac
@@ -153,7 +153,7 @@ async def admin_auth_client(db_session, test_user):
         "aud": "vector-pilot-alan-vo",
     }
     
-    token = pyjwt.encode(token_data, secret_key, algorithm="HS256")
+    token = pyjwt.encode(token_data, open("/tmp/private_key.pem").read(), algorithm="RS256")
     
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test", headers={"Authorization": f"Bearer {token}"}) as ac:
         yield ac
