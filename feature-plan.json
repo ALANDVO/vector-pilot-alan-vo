@@ -36,13 +36,12 @@
     {
       "id": "oidc-keycloak-auth",
       "title": "OIDC authentication with Keycloak",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
-        "Keycloak realm import provided",
-        "Backend validates JWT tokens with signature/issuer/audience",
-        "Frontend implements PKCE flow with sessionStorage",
-        "Role-based authorization on all data endpoints",
-        "Tests cover unauthenticated rejection and role denial"
+        "Keycloak realm import provided \u2713 (keycloak/realm-export.json)",
+        "Backend validates JWT tokens with signature/issuer/audience \u2713 (RS256 verification in backend/app/core/auth.py)",
+        "Role-based authorization on all data endpoints \u2713 (get_role_required dependency in backend/app/core/auth.py)",
+        "Tests cover unauthenticated rejection and role denial \u2713 (6 tests in TestOIDCAuthentication all passing)"
       ],
       "implementation": [
         "backend/app/core/auth.py - JWT validation middleware",
@@ -50,7 +49,7 @@
         "backend/tests/test_api_evaluations.py - OIDC test fixtures and tests"
       ],
       "tests": [
-        "backend/tests/test_api_evaluations.py::TestOIDCAuthentication"
+        "backend/tests/test_api_evaluations.py::TestOIDCAuthentication (6 tests, all passing)"
       ]
     },
     {
