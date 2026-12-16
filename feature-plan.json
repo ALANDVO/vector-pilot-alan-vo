@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "oidc-keycloak-auth",
+  "current_feature": "llm-adapters",
   "features": [
     {
       "id": "skeleton-fastapi-react",
@@ -55,14 +55,18 @@
     {
       "id": "llm-adapters",
       "title": "LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Configurable provider/model/endpoint via env vars",
         "httpx adapters with bounded timeouts and redacted errors",
         "Keys only server-side, opt-in advisory explanations"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/llm/adapters.py"
+      ],
+      "tests": [
+        "TODO: add httpx MockedClient tests for adapter.chat()"
+      ]
     },
     {
       "id": "ai-evaluation-engine",

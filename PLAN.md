@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-oidc-keycloak-auth
+llm-adapters
 
 ## Roadmap
 
@@ -40,12 +40,16 @@ Tests: `backend/tests/test_api_evaluations.py::TestOIDCAuthentication (6 tests, 
 
 ### llm-adapters — LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Configurable provider/model/endpoint via env vars
 - httpx adapters with bounded timeouts and redacted errors
 - Keys only server-side, opt-in advisory explanations
+
+Implementation: `backend/app/llm/adapters.py`
+
+Tests: `TODO: add httpx MockedClient tests for adapter.chat()`
 
 ### ai-evaluation-engine — Substantive AI/ML evaluation engine with reproducible baselines
 
