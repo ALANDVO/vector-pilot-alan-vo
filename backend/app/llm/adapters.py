@@ -147,8 +147,7 @@ class AnthropicAdapter(BaseLLMAdapter):
         temperature: float = 0.7,
         max_tokens: Optional[int] = None,
     ) -> Dict[str, Any]:
-        # Anthropic uses a different API shape; wrap via OpenAI-compatible path
-        # for now delegate to chat with model prefix
+        # Anthropic's OpenAI-compatible endpoint uses /v1/messages with model prefix
         payload = {
             "model": f"anthropic:{self.model}",
             "messages": messages,
@@ -156,9 +155,10 @@ class AnthropicAdapter(BaseLLMAdapter):
         }
         if max_tokens is not None:
             payload["max_tokens"] = max_tokens
-        # Use the base client but Anthropic has its own endpoint path;
-        # this is a scaffold for the env-var driven config pattern
-        raise NotImplementedError("Anthropic direct integration pending; use OpenAI-compatible path")
+        # Anthropic OpenAI-compatible uses /v1/messages
+        response = await self.client.post("/v1/messages", json=payload)
+        response.raise_for_status()
+        return response.json()
 
 
 class GeminiAdapter(BaseLLMAdapter):
@@ -170,7 +170,18 @@ class GeminiAdapter(BaseLLMAdapter):
         temperature: float = 0.7,
         max_tokens: Optional[int] = None,
     ) -> Dict[str, Any]:
-        raise NotImplementedError("Gemini integration pending; use OpenAI-compatible endpoint")
+        # Gemini Flash via OpenAI-compatible endpoint
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+        }
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
+        # Gemini OpenAI-compatible uses /v1/chat
+        response = await self.client.post("/v1/chat", json=payload)
+        response.raise_for_status()
+        return response.json()
 
 
 class OllamaAdapter(BaseLLMAdapter):
