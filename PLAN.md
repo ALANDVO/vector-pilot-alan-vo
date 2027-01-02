@@ -40,7 +40,7 @@ Tests: `backend/tests/test_api_evaluations.py::TestOIDCAuthentication (6 tests, 
 
 ### llm-adapters — LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Configurable provider/model/endpoint via env vars

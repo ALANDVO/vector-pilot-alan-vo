@@ -55,7 +55,7 @@
     {
       "id": "llm-adapters",
       "title": "LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Configurable provider/model/endpoint via env vars",
         "httpx adapters with bounded timeouts and redacted errors",
