@@ -1,6 +1,6 @@
 import pytest
 from httpx import AsyncClient, ASGITransport
-from unittest.mock import patch, AsyncMock
+from unittest.mock import patch, AsyncMock, MagicMock
 
 from backend.app.main import create_app
 from backend.app.core.database import Base, get_db, set_test_engine, init_db
@@ -98,8 +98,8 @@ class TestAnthropicAdapter:
         adapter = get_adapter()
 
         # Test that the generate method builds the correct payload
-        with patch.object(adapter, "client") as mock_client:
-            mock_response = AsyncMock()
+        with patch.object(adapter, "_client") as mock_client:
+            mock_response = MagicMock()
             mock_response.raise_for_status.return_value = None
             mock_response.json.return_value = {
                 "id": "msg_123",
@@ -139,8 +139,8 @@ class TestGeminiAdapter:
         adapter = get_adapter()
 
         # Test that the generate method builds the correct payload
-        with patch.object(adapter, "client") as mock_client:
-            mock_response = AsyncMock()
+        with patch.object(adapter, "_client") as mock_client:
+            mock_response = MagicMock()
             mock_response.raise_for_status.return_value = None
             mock_response.json.return_value = {
                 "candidates": [{"content": {"role": "model", "parts": [{"text": "Hello!"}]}}],
@@ -157,7 +157,7 @@ class TestGeminiAdapter:
                 "temperature": 0.7,
             })
             assert result == {
-                "candidates": [{"content": {"role": "model", "parts": [{"text": "Hello!"}]}]},
+                "candidates": [{"content": {"role": "model", "parts": [{"text": "Hello!"}]}}],
             }
 
 
@@ -178,8 +178,8 @@ class TestOpenAIAdapter:
         adapter = get_adapter()
 
         # Test that the generate method builds the correct payload
-        with patch.object(adapter, "client") as mock_client:
-            mock_response = AsyncMock()
+        with patch.object(adapter, "_client") as mock_client:
+            mock_response = MagicMock()
             mock_response.raise_for_status.return_value = None
             mock_response.json.return_value = {
                 "id": "chatcmpl-123",
@@ -218,8 +218,8 @@ class TestOllamaAdapter:
         adapter = get_adapter()
 
         # Test that the generate method builds the correct payload
-        with patch.object(adapter, "client") as mock_client:
-            mock_response = AsyncMock()
+        with patch.object(adapter, "_client") as mock_client:
+            mock_response = MagicMock()
             mock_response.raise_for_status.return_value = None
             mock_response.json.return_value = {
                 "message": {"role": "assistant", "content": "Hello!"},
